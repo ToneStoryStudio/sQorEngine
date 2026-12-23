@@ -83,10 +83,13 @@ try midiData.write(to: URL(fileURLWithPath: "out.mid"))
 Compiled Apple CoreML weights (`sqor-leadsheet-v1.mlmodelc.zip`, ~31 MB zipped / ~36 MB unzipped, 58 pitched + roadmap symbol classes, `1×3×320×1280` input) are distributed via GitHub Releases rather than stored in Git history:
 
 ```bash
-# Download & unzip v1.0.0 weights
+# Download & unzip v1.0.0 weights + CC0 sample PDF
 curl -L -o sqor-leadsheet-v1.mlmodelc.zip \
   https://github.com/ToneStoryStudio/sQorEngine/releases/download/v1.0.0/sqor-leadsheet-v1.mlmodelc.zip
 unzip sqor-leadsheet-v1.mlmodelc.zip
+
+curl -L -o bells_of_st_marys_cc0.pdf \
+  https://github.com/ToneStoryStudio/sQorEngine/releases/download/v1.0.0/bells_of_st_marys_cc0.pdf
 ```
 
 ---
@@ -103,11 +106,11 @@ swift test
 Convert a lead sheet PDF to MusicXML, MXL, JSON, MIDI, ABC, or ChordPro:
 
 ```bash
-# Convert a single PDF -> W3C MusicXML 4.0 (optionally transpose +2 semitones)
-.build/release/sqor-leadsheet convert sheet.pdf \
+# Convert the CC0 sample PDF -> W3C MusicXML 4.0 (optionally --transpose 2)
+.build/release/sqor-leadsheet convert bells_of_st_marys_cc0.pdf \
   --model sqor-leadsheet-v1.mlmodelc \
   --format musicxml \
-  --out sheet.musicxml
+  --out bells_of_st_marys.musicxml
 
 # Batch convert multiple PDFs (single CoreML model load)
 .build/release/sqor-leadsheet batch \
