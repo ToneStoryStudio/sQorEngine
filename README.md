@@ -34,7 +34,7 @@ End-to-end offline recognition of *"The Bells of St. Mary's"* (Emmet Adams & Dou
 | :---: | :---: |
 | <img src="docs/assets/showcase_input.png" alt="Input CC0 PDF — The Bells of St. Mary's" width="430" /> | <img src="docs/assets/showcase_output.png" alt="sQorEngine MusicXML 4.0 output re-engraved in MuseScore 4" width="430" /> |
 
-<sub>34 / 34 bars aligned (100.0%) · 8 / 8 source system breaks preserved · 100.0% Full Note F1 · 100.0% Beat-Sum Validity · W3C MusicXML 4.0 XSD valid.</sub>
+<sub>34 / 34 bars aligned (100.0%) · 8 / 8 source system breaks preserved · 100.0% Full Note F1 · 100.0% Beat-Sum Validity · W3C MusicXML 4.0 XSD valid. When no tempo marking is present on the lead sheet, a default tempo of <strong>120 BPM</strong> (♩ = 120) is assumed.</sub>
 
 ---
 
@@ -160,7 +160,7 @@ All evaluations below were run **out-of-distribution across engravers**: `sqor-l
 
 ## Licensing
 
-`sQorEngine` is **dual-licensed** by **ToneStory Studio**:
+`sQorEngine` is **dual-licensed** by **ToneStory Studio™**:
 
 1. **GNU Affero General Public License v3.0 (AGPL-3.0)** — Free for open-source projects, academic research, and evaluation. See [`LICENSE`](LICENSE).
 2. **Commercial OEM License** — Available for proprietary / closed-source apps (including iOS & macOS App Store distribution) and commercial server deployments without AGPL-3.0 copyleft obligations. See [`COMMERCIAL-LICENSE.md`](COMMERCIAL-LICENSE.md) or contact **[info@tonestory.studio](mailto:info@tonestory.studio)** · **[https://sqor.tonestory.studio](https://sqor.tonestory.studio)**.
