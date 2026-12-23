@@ -13,6 +13,7 @@
   <a href="https://github.com/ToneStoryStudio/sQorEngine/actions/workflows/ci.yml"><img src="https://github.com/ToneStoryStudio/sQorEngine/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/platforms-macOS%2013%2B%20%7C%20iOS%2016%2B-blue" alt="macOS 13+ | iOS 16+" />
   <img src="https://img.shields.io/badge/Swift-5.9%2B-orange" alt="Swift 5.9+" />
+  <a href="https://huggingface.co/mhebestadt/sqor-leadsheet-v1"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-sqor--leadsheet--v1-yellow" alt="Hugging Face Model Card" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0%20%2F%20Commercial%20OEM-green" alt="Dual License: AGPL-3.0 / Commercial OEM" /></a>
 </p>
 
@@ -80,7 +81,7 @@ try midiData.write(to: URL(fileURLWithPath: "out.mid"))
 
 ## Pretrained Clean-Room Model Weights
 
-Compiled Apple CoreML weights (`sqor-leadsheet-v1.mlmodelc.zip`, ~31 MB zipped / ~36 MB unzipped, 58 pitched + roadmap symbol classes, `1×3×320×1280` input) are distributed via GitHub Releases rather than stored in Git history:
+Compiled Apple CoreML weights (`sqor-leadsheet-v1.mlmodelc.zip`, ~31 MB zipped / ~36 MB unzipped, 58 pitched + roadmap symbol classes, `1×3×320×1280` input) are distributed via [GitHub Releases](https://github.com/ToneStoryStudio/sQorEngine/releases/tag/v1.0.0) and mirrored on [Hugging Face (`mhebestadt/sqor-leadsheet-v1`)](https://huggingface.co/mhebestadt/sqor-leadsheet-v1) rather than stored in Git history:
 
 ```bash
 # Download & unzip v1.0.0 weights + CC0 sample PDF
