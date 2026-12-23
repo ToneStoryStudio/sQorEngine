@@ -1,0 +1,16 @@
+.build/
+.swiftpm/
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+.DS_Store
+data/
+*.mlmodelc/
+*.mlpackage/
+*.pdf
+*.PDF
+*.mxl
+*.musicxml
+*.png
+*.jpg
+*.jpeg

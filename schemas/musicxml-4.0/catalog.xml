@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+  <uri name="http://www.musicxml.org/xsd/musicxml.xsd" uri="musicxml.xsd"/>
+  <uri name="http://www.musicxml.org/xsd/xlink.xsd" uri="xlink.xsd"/>
+  <uri name="http://www.musicxml.org/xsd/xml.xsd" uri="xml.xsd"/>
+  <uri name="http://www.musicxml.org/xsd/container.xsd" uri="container.xsd"/>
+  <uri name="http://www.w3.org/2001/xml.xsd" uri="xml.xsd"/>
+  <system systemId="http://www.musicxml.org/xsd/musicxml.xsd" uri="musicxml.xsd"/>
+  <system systemId="http://www.musicxml.org/xsd/xlink.xsd" uri="xlink.xsd"/>
+  <system systemId="http://www.musicxml.org/xsd/xml.xsd" uri="xml.xsd"/>
+  <system systemId="http://www.musicxml.org/xsd/container.xsd" uri="container.xsd"/>
+  <system systemId="http://www.w3.org/2001/xml.xsd" uri="xml.xsd"/>
+</catalog>
