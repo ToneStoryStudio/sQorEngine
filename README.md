@@ -67,7 +67,7 @@ let (sheet, barLayouts) = try recognizer.recognizeWithLayout(
 // 2. Transpose tonally (+2 semitones) and unfold repeats, voltas, Segno/Coda roadmaps
 let transposed = sheet.transpose(semitones: 2)
 let timeline = transposed.unfoldForm()
-print("\(transposed.metadata.title ?? "Untitled"): \(transposed.measures.count) bars -> \(timeline.steps.count) unfolded steps")
+print("\(transposed.metadata.title): \(transposed.measures.count) bars -> \(timeline.steps.count) unfolded steps")
 
 // 3. Export to W3C MusicXML 4.0, compressed .mxl, JSON v1, MIDI, ABC, or ChordPro
 let musicXML = try transposed.export(as: .musicxml)
