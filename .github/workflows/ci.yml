@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: macOS Swift Build & Test
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print toolchain info
+        run: |
+          swift --version
+          /usr/bin/xmllint --version
+
+      - name: Build (debug)
+        run: swift build
+
+      - name: Run unit, W3C MusicXML 4.0 XSD & XML quarantine tests
+        run: swift test
+
+      - name: Build (release)
+        run: swift build -c release

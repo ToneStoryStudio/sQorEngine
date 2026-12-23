@@ -1,7 +1,7 @@
 import Foundation
 import sQorCore
 
-/// Detected musical primitive output by `LeadSheetDetector` (`best_leadsheet.mlmodelc`).
+/// Detected musical primitive output by `LeadSheetDetector` (`sqor-leadsheet-v1.mlmodelc`).
 public struct SymbolDetection: Codable, Sendable, Hashable {
     public enum Kind: String, Codable, Sendable, Hashable, CaseIterable {
         // Core rhythmic & barline primitives
@@ -94,7 +94,7 @@ public enum LeadSheetDetectorError: Error, LocalizedError, Sendable {
     public var errorDescription: String? {
         switch self {
         case .modelNotFound(let url):
-            return "CoreML lead-sheet model not found at \(url.path) (train & export best_leadsheet.mlmodelc via forge/)"
+            return "CoreML lead-sheet model not found at \(url.path) (download sqor-leadsheet-v1.mlmodelc.zip from ToneStoryStudio/sQorEngine GitHub Releases)"
         }
     }
 }
@@ -115,7 +115,7 @@ public final class LeadSheetDetector: @unchecked Sendable {
         self.stripDetector = try YOLOStripDetector.shared(modelURL: modelURL, classNames: classNames)
     }
 
-    /// Runs `best_leadsheet.mlmodelc` on a canonical `320 x W` `SlicedBar` crop at strict 1:1 scale.
+    /// Runs `sqor-leadsheet-v1.mlmodelc` on a canonical `320 x W` `SlicedBar` crop at strict 1:1 scale.
     public func detect(
         in bar: SlicedBar,
         minConfidence: Double = 0.20,

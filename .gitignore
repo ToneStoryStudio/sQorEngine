@@ -14,3 +14,4 @@ data/
 *.png
 *.jpg
 *.jpeg
+!docs/assets/*.png
