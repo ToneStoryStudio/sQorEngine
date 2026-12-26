@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a recognition edge case, export issue, or crash in sQorEngine
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! **Please do not attach copyrighted sheet music PDFs or scans** — use a public-domain / CC0 score or a minimal synthetic example created in MuseScore or LilyPond.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug or recognition mismatch.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Include the `sqor-leadsheet` command or Swift snippet and (if applicable) a CC0 / synthetic reproducer.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: sQorEngine version / commit
+      placeholder: "e.g., v1.0.1"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "e.g., macOS 15.2 (M4 Pro), Swift 6.2, iOS 18.2"
+    validations:
+      required: true
