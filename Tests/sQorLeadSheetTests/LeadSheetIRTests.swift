@@ -89,4 +89,19 @@ struct LeadSheetIRTests {
         #expect(origMIDIs == rtMIDIs)
         #expect(roundTrip.measures[0].keySignature == demo.measures[0].keySignature)
     }
+
+    @Test("Public sQorLeadSheet types conform to Sendable under Swift 6 language mode")
+    func sendableConformances() {
+        func requireSendable<T: Sendable>(_: T.Type) {}
+        requireSendable(LeadSheet.self)
+        requireSendable(LeadSheetDetector.self)
+        requireSendable(LeadSheetRecognizer.self)
+        requireSendable(LeadSheetSlicer.self)
+        requireSendable(VisionChordsLyrics.self)
+        requireSendable(MusicXMLExporter.self)
+        requireSendable(MIDIExporter.self)
+        requireSendable(JSONExporter.self)
+        requireSendable(ABCExporter.self)
+        requireSendable(ChordProExporter.self)
+    }
 }

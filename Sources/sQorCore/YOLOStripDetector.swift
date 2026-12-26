@@ -14,13 +14,33 @@ public final class YOLOStripDetector: @unchecked Sendable {
     public let modelURL: URL
     public let classNames: [String]
 
+    private final class DetectorCache: @unchecked Sendable {
+        private let lock = NSLock()
+        private var storage: [String: YOLOStripDetector] = [:]
+
+        func detector(forKey key: String) -> YOLOStripDetector? {
+            lock.lock()
+            defer { lock.unlock() }
+            return storage[key]
+        }
+
+        func insertIfAbsent(_ detector: YOLOStripDetector, forKey key: String) -> YOLOStripDetector {
+            lock.lock()
+            defer { lock.unlock() }
+            if let existing = storage[key] {
+                return existing
+            }
+            storage[key] = detector
+            return detector
+        }
+    }
+
     private let model: MLModel
     private let inputName: String
     private let outputName: String
     private let predictionLock = NSLock()
 
-    private static let cacheLock = NSLock()
-    private static var cachedDetectors: [String: YOLOStripDetector] = [:]
+    private static let cache = DetectorCache()
 
     /// Preferred CoreML compute units: Metal GPU + CPU on macOS (avoids cold ANE compiler stalls),
     /// `.all` (ANE + GPU + CPU) on iPhone/iPad.
@@ -39,18 +59,12 @@ public final class YOLOStripDetector: @unchecked Sendable {
     /// Returns a process-wide cached `YOLOStripDetector` keyed by `modelURL` + class count.
     public static func shared(modelURL: URL, classNames: [String]) throws -> YOLOStripDetector {
         let key = "\(modelURL.standardizedFileURL.path)#\(classNames.count)"
-        cacheLock.lock()
-        if let existing = cachedDetectors[key] {
-            cacheLock.unlock()
+        if let existing = cache.detector(forKey: key) {
             return existing
         }
-        cacheLock.unlock()
 
         let created = try YOLOStripDetector(modelURL: modelURL, classNames: classNames)
-        cacheLock.lock()
-        cachedDetectors[key] = created
-        cacheLock.unlock()
-        return created
+        return cache.insertIfAbsent(created, forKey: key)
     }
 
     /// Warms up a compiled `.mlmodelc` off the main thread at app launch.

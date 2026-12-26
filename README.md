@@ -11,8 +11,8 @@
 
 <p align="center">
   <a href="https://github.com/ToneStoryStudio/sQorEngine/actions/workflows/ci.yml"><img src="https://github.com/ToneStoryStudio/sQorEngine/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/platforms-macOS%2013%2B%20%7C%20iOS%2016%2B-blue" alt="macOS 13+ | iOS 16+" />
-  <img src="https://img.shields.io/badge/Swift-5.9%2B-orange" alt="Swift 5.9+" />
+  <a href="https://swiftpackageindex.com/ToneStoryStudio/sQorEngine"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FToneStoryStudio%2FsQorEngine%2Fbadge%3Ftype%3Dswift-versions" alt="Swift Compatibility" /></a>
+  <a href="https://swiftpackageindex.com/ToneStoryStudio/sQorEngine"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FToneStoryStudio%2FsQorEngine%2Fbadge%3Ftype%3Dplatforms" alt="Platform Compatibility" /></a>
   <a href="https://huggingface.co/mhebestadt/sqor-leadsheet-v1"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-sqor--leadsheet--v1-yellow" alt="Hugging Face Model Card" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0%20%2F%20Commercial%20OEM-green" alt="Dual License: AGPL-3.0 / Commercial OEM" /></a>
 </p>
@@ -45,7 +45,7 @@ Add `sQorEngine` to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ToneStoryStudio/sQorEngine.git", from: "1.0.0"),
+    .package(url: "https://github.com/ToneStoryStudio/sQorEngine.git", from: "1.0.1"),
 ]
 ```
 

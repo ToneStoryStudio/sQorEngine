@@ -101,7 +101,7 @@ public enum LeadSheetDetectorError: Error, LocalizedError, Sendable {
 
 /// Apple Silicon CoreML YOLO11s lead-sheet symbol detector backed by `sQorCore.YOLOStripDetector`.
 /// Uses the exact shared `1 x 3 x 320 x 1280` 1:1 native strip geometry and `nms = False` decode.
-public final class LeadSheetDetector: @unchecked Sendable {
+public final class LeadSheetDetector: Sendable {
     public static let validClasses: [String] = SymbolDetection.Kind.allCases.map(\.rawValue)
 
     public let modelURL: URL

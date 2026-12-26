@@ -39,4 +39,18 @@ struct sQorCoreTests {
         #expect(kept[0].label == "notehead_solid" && kept[0].conf == 0.9)
         #expect(kept[1].label == "accidental_sharp")
     }
+
+    @Test("Public sQorCore types conform to Sendable under Swift 6 language mode")
+    func sendableConformances() {
+        func requireSendable<T: Sendable>(_: T.Type) {}
+        requireSendable(YOLOStripDetector.self)
+        requireSendable(GrayImage.self)
+        requireSendable(DetectedSystem.self)
+        requireSendable(SlicedBar.self)
+        requireSendable(InterStaffTextBands.self)
+        requireSendable(RawBox.self)
+        requireSendable(FormMeasure.self)
+        requireSendable(FormTimeline.self)
+        requireSendable(FormOptions.self)
+    }
 }
